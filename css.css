@@ -1,0 +1,166 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #01003d;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+.contenedor-sobre {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+
+.contenedor-sobre:hover {
+    transform: scale(1.05);
+}
+
+.sobre {
+    width: 300px;
+    height: 200px;
+    background-color: #1976d2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    border-radius: 5px;
+}
+
+
+.superior {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #1565c0; 
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out;
+    z-index: 3;
+}
+
+.sobre.open .superior {
+    transform: rotateX(180deg);
+    z-index: 1; 
+}
+
+.texto-frontal {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 4;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.sobre.open .texto-frontal {
+    opacity: 0;
+}
+
+
+.carta {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px; 
+    height: 350px;
+    background-color: #ffffff;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.8s ease-in-out 0.4s; 
+    
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+    border: 3px solid #bbdefb;
+}
+
+.sobre.open .carta {
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 10;
+}
+
+h1 {
+    color: #0d47a1;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #455a64;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+#mensaje {
+    color: #d32f2f;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    min-height: 20px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#siBtn {
+    background-color: #2196f3;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(33, 150, 243, 0.3);
+}
+
+#siBtn:hover {
+    transform: scale(1.1);
+    background-color: #1976d2;
+}
+
+#noBtn {
+    background-color: #cfd8dc;
+    color: #546e7a;
+}
+
+/* Corazones flotantes */
+.corazon {
+    position: absolute;
+    color: #2196f3;
+    animation: float 4s linear infinite;
+    opacity: 0;
+    font-size: 24px;
+    z-index: 100;
+    pointer-events: none; 
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
